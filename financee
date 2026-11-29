@@ -1,0 +1,43 @@
+
+revenue = float(input("Enter Revenue (₹ ): "))
+cogs = float(input("Enter COGS (₹ ): "))
+operating_expenses = float(input("Enter Operating Expenses (₹): "))
+depreciation = float(input("Enter Depreciation (₹): "))
+amortization = float(input("Enter Amortization (₹): "))
+interest = float(input("Enter Interest Expense (₹): "))
+tax_rate = float(input("Enter Income Tax Rate (%): "))
+
+gross_profit = revenue - cogs
+
+ebitda = gross_profit - operating_expenses
+
+ebit = ebitda - depreciation - amortization
+
+ebt = ebit - interest
+
+tax = ebt * tax_rate / 100
+
+net_income = ebt - tax
+
+gross_margin = gross_profit / revenue * 100
+ebitda_margin = ebitda / revenue * 100
+ebit_margin = ebit / revenue * 100
+net_margin = net_income / revenue * 100
+
+print("\n--- Financial Analysis ---")
+
+print("Gross Profit:", gross_profit, "")
+print("EBITDA:", ebitda, "")
+print("Depreciation:", depreciation, "")
+print("Amortization:", amortization, "")
+print("EBIT:", ebit, "")
+print("EBT:", ebt, "")
+print("Income Tax:", tax, "")
+print("Net Income:", net_income, "")
+
+print("\n--- Profitability Margins ---")
+
+print("Gross Margin:", gross_margin, "%")
+print("EBITDA Margin:", ebitda_margin, "%")
+print("EBIT Margin:", ebit_margin, "%")
+print("Net Profit Margin:", net_margin, "%")
